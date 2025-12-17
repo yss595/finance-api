@@ -1,0 +1,52 @@
+{% extends 'operations/base.html' %}
+
+{% block title %}操作详情 - 财务管理系统{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>操作详情 #{{ operation.id }}</h2>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>类型:</strong>
+                    <span class="{% if operation.operation_type == 'income' %}operation-income{% else %}operation-expense{% endif %}">
+                        {{ operation.get_operation_type_display }}
+                    </span>
+                </p>
+                <p><strong>金额:</strong>
+                    <span class="{% if operation.operation_type == 'income' %}operation-income{% else %}operation-expense{% endif %}">
+                        ¥{{ operation.amount }}
+                    </span>
+                </p>
+                <p><strong>类别:</strong> {{ operation.category }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>操作日期:</strong> {{ operation.operation_date }}</p>
+                <p><strong>创建时间:</strong> {{ operation.created_at }}</p>
+                <p><strong>更新时间:</strong> {{ operation.updated_at }}</p>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-12">
+                <p><strong>描述:</strong></p>
+                <div class="border rounded p-3 bg-light">
+                    {{ operation.description }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'operation_list' %}" class="btn btn-secondary">← 返回列表</a>
+            {% if perms.operations.can_change_operation %}
+            <a href="{% url 'operation_update' operation.pk %}" class="btn btn-warning">✏️ 编辑</a>
+            {% endif %}
+            {% if perms.operations.can_delete_operation %}
+            <a href="{% url 'operation_delete' operation.pk %}" class="btn btn-danger">🗑️ 删除</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

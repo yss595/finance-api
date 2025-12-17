@@ -1,0 +1,51 @@
+{% extends 'operations/base.html' %}
+
+{% block title %}登录 - 财务管理系统{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="text-center">User login</h2>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        用户名或密码错误，请重试。
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+                        {{ form.username }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.password.id_for_label }}" class="form-label">password</label>
+                        {{ form.password }}
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">login</button>
+                    </div>
+                </form>
+
+                <div class="mt-3">
+                    <div class="alert alert-info">
+                        <h6>测试账户:</h6>
+                        <ul class="mb-0">
+                            <li><strong>viewer:</strong> viewer / viewer123</li>
+                            <li><strong>editor:</strong> editor / editor123</li>
+                            <li><strong>administrator:</strong> admin / admin123</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

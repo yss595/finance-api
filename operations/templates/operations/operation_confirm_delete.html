@@ -1,0 +1,41 @@
+{% extends 'operations/base.html' %}
+
+{% block title %}删除操作 - 财务管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h2>Confirm deletion</h2>
+            </div>
+            <div class="card-body">
+                <p>Are you sure you want to delete this operation? This operation is irreversible.</p>
+
+                <div class="alert alert-warning">
+                    {% if operation %}
+                    <strong>{{ operation.get_operation_type_display }}:</strong>
+                    ¥{{ operation.amount }} - {{ operation.description }}
+                    <br>
+                    <small>类别: {{ operation.category }}, 日期: {{ operation.operation_date }}</small>
+                    {% else %}
+                    <strong>操作信息加载失败</strong>
+                    {% endif %}
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        {% if operation %}
+                        <a href="{% url 'operation_detail' operation.pk %}" class="btn btn-secondary me-md-2">取消</a>
+                        {% else %}
+                        <a href="{% url 'operation_list' %}" class="btn btn-secondary me-md-2">取消</a>
+                        {% endif %}
+                        <button type="submit" class="btn btn-danger">🗑️ Confirm deletion</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

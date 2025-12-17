@@ -1,0 +1,42 @@
+{% extends 'operations/base.html' %}
+
+{% block title %}首页 - 财务管理系统{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto text-center">
+        <h1 class="mb-4">💰 Financial Management System</h1>
+        <p class="lead">Professional management of your personal income and expenses</p>
+
+        <div class="row mt-5">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">📊 All records</h5>
+                        <p class="card-text">View all financial operation records</p>
+                        <a href="{% url 'operation_list' %}" class="btn btn-primary">view</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">➕ Add record</h5>
+                        <p class="card-text">Add new income or expense records</p>
+                        <a href="{% url 'operation_create' %}" class="btn btn-success">add</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">📈 data statistics</h5>
+                        <p class="card-text">View financial statistics information</p>
+                        <a href="{% url 'operation_list' %}" class="btn btn-info">statistics</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
